@@ -44,7 +44,18 @@ namespace CapaLogica
             return datos.ConsultarMembresiaVigente(clienteID);
         }
 
-
+        public bool VerificarDisponibilidad(
+          int entrenadorID,
+          DateTime fechaInicio,
+          DateTime? fechaFin,
+            int? asignacionEntrenadorID = null)
+        {
+            return datos.VerificarDisponibilidad(
+                entrenadorID,
+                fechaInicio,
+                fechaFin,
+                asignacionEntrenadorID);
+        }
     }
 
 }

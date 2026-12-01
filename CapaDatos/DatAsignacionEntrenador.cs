@@ -135,5 +135,36 @@ namespace CapaDatos
 
             return tabla;
         }
+
+
+        public bool VerificarDisponibilidad(
+           int entrenadorID,
+           DateTime fechaInicio,
+            DateTime? fechaFin,
+           int? asignacionEntrenadorID = null)
+        {
+            using (SqlConnection cn = new Conexion().ObtenerConexion())
+            {
+                using (SqlCommand cmd = new SqlCommand(
+                    "usp_VerificarDisponibilidadEntrenador", cn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    cmd.Parameters.AddWithValue("@EntrenadorID", entrenadorID);
+                    cmd.Parameters.AddWithValue("@FechaInicio", fechaInicio);
+                    cmd.Parameters.AddWithValue(
+                        "@FechaFin",
+                        (object)fechaFin ?? DBNull.Value);
+
+                    cmd.Parameters.AddWithValue(
+                        "@AsignacionEntrenadorID",
+                        (object)asignacionEntrenadorID ?? DBNull.Value);
+
+                    cn.Open();
+
+                    return Convert.ToBoolean(cmd.ExecuteScalar());
+                }
+            }
+        }
     }
 }
