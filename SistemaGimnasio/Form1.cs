@@ -37,13 +37,15 @@ namespace SistemaGimnasio
 
         private void btnEvaluaciones_Click(object sender, EventArgs e)
         {
-            FrmEvaluacionFisica formulario = new FrmEvaluacionFisica();
+
+            FrmRutina formulario = new FrmRutina();
             formulario.ShowDialog();
+
         }
 
         private void btnRutinas_Click(object sender, EventArgs e)
         {
-            FrmRutina formulario = new FrmRutina();
+            FrmEvaluacionFisica formulario = new FrmEvaluacionFisica();
             formulario.ShowDialog();
         }
     }

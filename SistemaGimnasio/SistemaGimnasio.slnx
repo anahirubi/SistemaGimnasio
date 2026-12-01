@@ -2,5 +2,5 @@
   <Project Path="../CapaDatos/CapaDatos.csproj" Id="f518d98d-c5e3-4681-8ef4-b7a0f24131ab" />
   <Project Path="../CapaEntidad/CapaEntidad.csproj" Id="35cf8eeb-edfa-4622-89b8-b4a60f970414" />
   <Project Path="../CapaLogica/CapaLogica.csproj" Id="3c791e6c-c3fe-43ab-a88f-8e39232fc461" />
-  <Project Path="SistemaGimnasio.csproj" Id="23b620c5-28bc-48dd-ba82-03aa6b4ce47e" />
+  <Project Path="SistemaGimnasio.csproj" />
 </Solution>
