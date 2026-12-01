@@ -4,7 +4,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{23B620C5-28BC-48DD-BA82-03AA6B4CE47E}</ProjectGuid>
+    <ProjectGuid>{C03E1288-5628-4D16-CDE3-93D2342490F0}</ProjectGuid>
     <OutputType>WinExe</OutputType>
     <RootNamespace>SistemaGimnasio</RootNamespace>
     <AssemblyName>SistemaGimnasio</AssemblyName>
