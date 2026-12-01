@@ -53,8 +53,53 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
-    <Compile Include="Program.cs" />
+    <Compile Include="FrmAsignacionEntrenador.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmAsignacionEntrenador.Designer.cs">
+      <DependentUpon>FrmAsignacionEntrenador.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmCliente.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmCliente.Designer.cs">
+      <DependentUpon>FrmCliente.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmEntrenador.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmEntrenador.Designer.cs">
+      <DependentUpon>FrmEntrenador.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmEvaluacionFisica.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmEvaluacionFisica.Designer.cs">
+      <DependentUpon>FrmEvaluacionFisica.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmPrincipal.cs" />
+    <Compile Include="FrmRutina.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmRutina.Designer.cs">
+      <DependentUpon>FrmRutina.cs</DependentUpon>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmAsignacionEntrenador.resx">
+      <DependentUpon>FrmAsignacionEntrenador.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmCliente.resx">
+      <DependentUpon>FrmCliente.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmEntrenador.resx">
+      <DependentUpon>FrmEntrenador.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmRutina.resx">
+      <DependentUpon>FrmRutina.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -76,6 +121,16 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CapaEntidad\CapaEntidad.csproj">
+      <Project>{35cf8eeb-edfa-4622-89b8-b4a60f970414}</Project>
+      <Name>CapaEntidad</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CapaLogica\CapaLogica.csproj">
+      <Project>{3c791e6c-c3fe-43ab-a88f-8e39232fc461}</Project>
+      <Name>CapaLogica</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
