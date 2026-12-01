@@ -16,5 +16,35 @@ namespace SistemaGimnasio
         {
             InitializeComponent();
         }
+
+        private void btnClientes_Click(object sender, EventArgs e)
+        {
+            FrmCliente formulario = new FrmCliente();
+            formulario.ShowDialog();
+        }
+
+        private void btnEntrenadores_Click(object sender, EventArgs e)
+        {
+            FrmEntrenador formulario = new FrmEntrenador();
+            formulario.ShowDialog();
+        }
+
+        private void btnAsignaciones_Click(object sender, EventArgs e)
+        {
+            FrmAsignacionEntrenador formulario = new FrmAsignacionEntrenador();
+            formulario.ShowDialog();
+        }
+
+        private void btnEvaluaciones_Click(object sender, EventArgs e)
+        {
+            FrmEvaluacionFisica formulario = new FrmEvaluacionFisica();
+            formulario.ShowDialog();
+        }
+
+        private void btnRutinas_Click(object sender, EventArgs e)
+        {
+            FrmRutina formulario = new FrmRutina();
+            formulario.ShowDialog();
+        }
     }
 }
