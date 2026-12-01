@@ -43,11 +43,16 @@ namespace SistemaGimnasio
             ListarAsignaciones();
         }
 
-      
+
         // CARGAR ENTRENADORES
         private void CargarEntrenadores()
         {
-            cmbEntrenador.DataSource = logEntrenador.Listar();
+            DataTable entrenadores = logEntrenador.Listar();
+
+            DataView vista = new DataView(entrenadores);
+            vista.RowFilter = "Estado = 1";
+
+            cmbEntrenador.DataSource = vista;
             cmbEntrenador.DisplayMember = "Nombre_completo";
             cmbEntrenador.ValueMember = "EntrenadorID";
         }
@@ -117,27 +122,47 @@ namespace SistemaGimnasio
         // REGISTRAR ASIGNACION
         private void btnRegistrar_Click(object sender, EventArgs e)
         {
+            if (cmbCliente.SelectedValue == null || cmbEntrenador.SelectedValue == null)
+            {
+                MessageBox.Show("Seleccione un cliente y un entrenador.");
+                return;
+            }
+
             if (!ValidarDatos())
                 return;
 
-            try
+            if (!TieneMembresiaVigente())
             {
-                AsignacionEntrenador asignacion =
-                    ObtenerAsignacion();
-
-                logAsignacion.Registrar(asignacion);
-
-                MessageBox.Show(
-                    "Asignación registrada correctamente.");
-
-                ListarAsignaciones();
-                LimpiarCampos();
+                MessageBox.Show("El cliente no tiene una membresía vigente. No se puede realizar la asignación.");
+                return;
             }
-            catch (Exception ex)
+            int entrenadorID = Convert.ToInt32(cmbEntrenador.SelectedValue);
+
+            DateTime fechaInicio = dtpFechaInicio.Value.Date;
+
+            DateTime? fechaFin = dtpFechaFin.Checked
+                ? dtpFechaFin.Value.Date
+                : (DateTime?)null;
+
+            bool disponible = logAsignacion.VerificarDisponibilidad(
+                entrenadorID,
+                fechaInicio,
+                fechaFin);
+
+            if (!disponible)
             {
-                MessageBox.Show(
-                    "Error al registrar la asignación: " + ex.Message);
+                MessageBox.Show("El entrenador no está disponible en ese periodo.");
+                return;
             }
+
+            AsignacionEntrenador asignacion = ObtenerAsignacion();
+
+            logAsignacion.Registrar(asignacion);
+
+            MessageBox.Show("Asignación registrada correctamente.");
+
+            ListarAsignaciones();
+            LimpiarCampos();
         }
 
         // SELECCIONAR ASIGNACION
@@ -183,40 +208,69 @@ namespace SistemaGimnasio
         // ACTUALIZAR ASIGNACION
         private void btnActualizar_Click(object sender, EventArgs e)
         {
-            if (dgvAsignaciones.SelectedRows.Count == 0)
+            if (dgvAsignaciones.CurrentRow == null)
             {
-                MessageBox.Show("Seleccione una asignación.");
+                MessageBox.Show("Seleccione una asignación para actualizar.");
+                return;
+            }
+
+            bool estado = Convert.ToBoolean(
+                dgvAsignaciones.CurrentRow.Cells["Estado"].Value);
+
+            if (!estado)
+            {
+                MessageBox.Show("No se puede actualizar una asignación cancelada.");
+                return;
+            }
+
+            if (cmbCliente.SelectedValue == null || cmbEntrenador.SelectedValue == null)
+            {
+                MessageBox.Show("Seleccione un cliente y un entrenador.");
                 return;
             }
 
             if (!ValidarDatos())
                 return;
 
-            try
+            if (!TieneMembresiaVigente())
             {
-                AsignacionEntrenador asignacion =
-                    ObtenerAsignacion();
-
-                asignacion.AsignacionEntrenadorID =
-                    Convert.ToInt32(
-                        dgvAsignaciones.SelectedRows[0]
-                        .Cells["AsignacionEntrenadorID"].Value);
-
-                logAsignacion.Actualizar(asignacion);
-
-                MessageBox.Show(
-                    "Asignación actualizada correctamente.");
-
-                ListarAsignaciones();
-                LimpiarCampos();
+                MessageBox.Show("El cliente no tiene una membresía vigente. No se puede realizar la asignación.");
+                return;
             }
-            catch (Exception ex)
+
+            int asignacionID = Convert.ToInt32(
+                dgvAsignaciones.CurrentRow.Cells["AsignacionEntrenadorID"].Value);
+
+            int entrenadorID = Convert.ToInt32(cmbEntrenador.SelectedValue);
+
+            DateTime fechaInicio = dtpFechaInicio.Value.Date;
+
+            DateTime? fechaFin = dtpFechaFin.Checked
+                ? dtpFechaFin.Value.Date
+                : (DateTime?)null;
+
+            bool disponible = logAsignacion.VerificarDisponibilidad(
+                entrenadorID,
+                fechaInicio,
+                fechaFin,
+                asignacionID);
+
+            if (!disponible)
             {
-                MessageBox.Show(
-                    "Error al actualizar la asignación: " + ex.Message);
+                MessageBox.Show("El entrenador no está disponible en ese periodo.");
+                return;
             }
+
+            AsignacionEntrenador asignacion = ObtenerAsignacion();
+            asignacion.AsignacionEntrenadorID = asignacionID;
+
+            logAsignacion.Actualizar(asignacion);
+
+            MessageBox.Show("Asignación actualizada correctamente.");
+
+            ListarAsignaciones();
+            LimpiarCampos();
         }
-
         // CANCELAR ASIGNACION
         private void btnCancelar_Click(object sender, EventArgs e)
         {
@@ -226,9 +280,18 @@ namespace SistemaGimnasio
                 return;
             }
 
+            DataGridViewRow fila = dgvAsignaciones.SelectedRows[0];
+
             int asignacionID = Convert.ToInt32(
-                dgvAsignaciones.SelectedRows[0]
-                .Cells["AsignacionEntrenadorID"].Value);
+                fila.Cells["AsignacionEntrenadorID"].Value);
+
+            bool estado = Convert.ToBoolean(fila.Cells["Estado"].Value);
+
+            if (!estado)
+            {
+                MessageBox.Show("Esta asignación ya se encuentra cancelada.");
+                return;
+            }
 
             DialogResult respuesta = MessageBox.Show(
                 "¿Está seguro de cancelar esta asignación?",
@@ -236,24 +299,37 @@ namespace SistemaGimnasio
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question);
 
-            if (respuesta == DialogResult.Yes)
+            if (respuesta != DialogResult.Yes)
+                return;
+
+            try
             {
-                try
-                {
-                    logAsignacion.Cancelar(asignacionID);
+                logAsignacion.Cancelar(asignacionID);
 
-                    MessageBox.Show(
-                        "Asignación cancelada correctamente.");
+                MessageBox.Show("Asignación cancelada correctamente.");
 
-                    ListarAsignaciones();
-                    LimpiarCampos();
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(
-                        "Error al cancelar la asignación: " + ex.Message);
-                }
+                ListarAsignaciones();
+                LimpiarCampos();
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cancelar la asignación: " + ex.Message);
+            }
+        }
+        private bool TieneMembresiaVigente()
+        {
+            if (cmbCliente.SelectedValue == null ||
+                !(cmbCliente.SelectedValue is int))
+            {
+                return false;
+            }
+
+            int clienteID = Convert.ToInt32(cmbCliente.SelectedValue);
+
+            DataTable membresia =
+                logAsignacion.ConsultarMembresiaVigente(clienteID);
+
+            return membresia.Rows.Count > 0;
         }
 
         // LIMPIAR CAMPOS
@@ -322,11 +398,11 @@ namespace SistemaGimnasio
 
             DataTable membresia = logAsignacion.ConsultarMembresiaVigente(clienteID);
 
+            txtPlan.Clear();
+            txtVigencia.Clear();
+
             if (membresia.Rows.Count == 0)
             {
-                txtPlan.Clear();
-                txtVigencia.Clear();
-
                 MessageBox.Show("El cliente no tiene una membresía vigente.");
                 return;
             }
