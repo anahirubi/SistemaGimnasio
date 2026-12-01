@@ -42,13 +42,16 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="LogAsignacionEntrenador.cs" />
+    <Compile Include="logCategoria.cs" />
     <Compile Include="LogCliente.cs" />
     <Compile Include="LogDetalleRutina.cs" />
     <Compile Include="LogEntrenador.cs" />
     <Compile Include="LogEspecialidad.cs" />
     <Compile Include="LogEvaluacionFisica.cs" />
+    <Compile Include="logMaquina.cs" />
     <Compile Include="LogRutina.cs" />
     <Compile Include="LogTipoDocumento.cs" />
+    <Compile Include="logZona.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

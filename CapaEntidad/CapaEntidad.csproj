@@ -44,7 +44,10 @@
     <Compile Include="AsignacionEntrenador.cs" />
     <Compile Include="Cliente.cs" />
     <Compile Include="DetalleRutina.cs" />
+    <Compile Include="entCategoria.cs" />
+    <Compile Include="entMaquina.cs" />
     <Compile Include="Entrenador.cs" />
+    <Compile Include="entZona.cs" />
     <Compile Include="Especialidad.cs" />
     <Compile Include="EvaluacionFisica.cs" />
     <Compile Include="Rutina.cs" />

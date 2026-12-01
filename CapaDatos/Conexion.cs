@@ -10,7 +10,7 @@ namespace CapaDatos
     public class Conexion
     {
         private readonly string cadenaConexion =
-            @"Data Source=.;Initial Catalog=SistemaGimnasio;Integrated Security=True";
+            @"Data Source=localhost\SQLEXPRESS;Initial Catalog=SistemaGimnasio;Integrated Security=True";
 
         public SqlConnection ObtenerConexion()
         {

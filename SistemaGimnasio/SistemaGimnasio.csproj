@@ -59,6 +59,12 @@
     <Compile Include="FrmAsignacionEntrenador.Designer.cs">
       <DependentUpon>FrmAsignacionEntrenador.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmCategoria.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmCategoria.Designer.cs">
+      <DependentUpon>frmCategoria.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmCliente.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -77,12 +83,24 @@
     <Compile Include="FrmEvaluacionFisica.Designer.cs">
       <DependentUpon>FrmEvaluacionFisica.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmMaquina.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMaquina.Designer.cs">
+      <DependentUpon>frmMaquina.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmPrincipal.cs" />
     <Compile Include="FrmRutina.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmRutina.Designer.cs">
       <DependentUpon>FrmRutina.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmZona.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmZona.Designer.cs">
+      <DependentUpon>frmZona.cs</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Form1.resx">
@@ -91,14 +109,23 @@
     <EmbeddedResource Include="FrmAsignacionEntrenador.resx">
       <DependentUpon>FrmAsignacionEntrenador.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmCategoria.resx">
+      <DependentUpon>frmCategoria.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmCliente.resx">
       <DependentUpon>FrmCliente.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmEntrenador.resx">
       <DependentUpon>FrmEntrenador.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmMaquina.resx">
+      <DependentUpon>frmMaquina.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmRutina.resx">
       <DependentUpon>FrmRutina.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmZona.resx">
+      <DependentUpon>frmZona.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

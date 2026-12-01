@@ -43,13 +43,16 @@
   <ItemGroup>
     <Compile Include="Conexion.cs" />
     <Compile Include="DatAsignacionEntrenador.cs" />
+    <Compile Include="datCategoria.cs" />
     <Compile Include="DatCliente.cs" />
     <Compile Include="DatDetalleRutina.cs" />
     <Compile Include="DatEntrenador.cs" />
     <Compile Include="DatEspecialidad.cs" />
     <Compile Include="DatEvaluacionFisica.cs" />
+    <Compile Include="datMaquina.cs" />
     <Compile Include="DatRutina.cs" />
     <Compile Include="DatTipoDocumento.cs" />
+    <Compile Include="datZona.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

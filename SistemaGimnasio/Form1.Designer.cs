@@ -34,23 +34,28 @@
             this.btnAsignaciones = new System.Windows.Forms.Button();
             this.btnEvaluaciones = new System.Windows.Forms.Button();
             this.btnRutinas = new System.Windows.Forms.Button();
+            this.btnCategoria = new System.Windows.Forms.Button();
+            this.btnZona = new System.Windows.Forms.Button();
+            this.btnMaquina = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(287, 20);
+            this.label1.Location = new System.Drawing.Point(251, 53);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(256, 18);
+            this.label1.Size = new System.Drawing.Size(313, 24);
             this.label1.TabIndex = 0;
             this.label1.Text = "Sistema de Gestión de Gimnasio";
             // 
             // btnClientes
             // 
-            this.btnClientes.Location = new System.Drawing.Point(12, 67);
+            this.btnClientes.Location = new System.Drawing.Point(88, 124);
+            this.btnClientes.Margin = new System.Windows.Forms.Padding(4);
             this.btnClientes.Name = "btnClientes";
-            this.btnClientes.Size = new System.Drawing.Size(127, 23);
+            this.btnClientes.Size = new System.Drawing.Size(169, 64);
             this.btnClientes.TabIndex = 1;
             this.btnClientes.Text = "Clientes";
             this.btnClientes.UseVisualStyleBackColor = true;
@@ -58,9 +63,10 @@
             // 
             // btnEntrenadores
             // 
-            this.btnEntrenadores.Location = new System.Drawing.Point(12, 96);
+            this.btnEntrenadores.Location = new System.Drawing.Point(88, 215);
+            this.btnEntrenadores.Margin = new System.Windows.Forms.Padding(4);
             this.btnEntrenadores.Name = "btnEntrenadores";
-            this.btnEntrenadores.Size = new System.Drawing.Size(127, 23);
+            this.btnEntrenadores.Size = new System.Drawing.Size(169, 61);
             this.btnEntrenadores.TabIndex = 2;
             this.btnEntrenadores.Text = "Entrenadores";
             this.btnEntrenadores.UseVisualStyleBackColor = true;
@@ -68,9 +74,10 @@
             // 
             // btnAsignaciones
             // 
-            this.btnAsignaciones.Location = new System.Drawing.Point(12, 125);
+            this.btnAsignaciones.Location = new System.Drawing.Point(88, 314);
+            this.btnAsignaciones.Margin = new System.Windows.Forms.Padding(4);
             this.btnAsignaciones.Name = "btnAsignaciones";
-            this.btnAsignaciones.Size = new System.Drawing.Size(127, 23);
+            this.btnAsignaciones.Size = new System.Drawing.Size(169, 61);
             this.btnAsignaciones.TabIndex = 4;
             this.btnAsignaciones.Text = "Asignaciones";
             this.btnAsignaciones.UseVisualStyleBackColor = true;
@@ -78,9 +85,10 @@
             // 
             // btnEvaluaciones
             // 
-            this.btnEvaluaciones.Location = new System.Drawing.Point(12, 154);
+            this.btnEvaluaciones.Location = new System.Drawing.Point(321, 215);
+            this.btnEvaluaciones.Margin = new System.Windows.Forms.Padding(4);
             this.btnEvaluaciones.Name = "btnEvaluaciones";
-            this.btnEvaluaciones.Size = new System.Drawing.Size(127, 23);
+            this.btnEvaluaciones.Size = new System.Drawing.Size(169, 61);
             this.btnEvaluaciones.TabIndex = 5;
             this.btnEvaluaciones.Text = "Evaluaciones físicas";
             this.btnEvaluaciones.UseVisualStyleBackColor = true;
@@ -88,25 +96,60 @@
             // 
             // btnRutinas
             // 
-            this.btnRutinas.Location = new System.Drawing.Point(12, 183);
+            this.btnRutinas.Location = new System.Drawing.Point(321, 124);
+            this.btnRutinas.Margin = new System.Windows.Forms.Padding(4);
             this.btnRutinas.Name = "btnRutinas";
-            this.btnRutinas.Size = new System.Drawing.Size(127, 23);
+            this.btnRutinas.Size = new System.Drawing.Size(169, 64);
             this.btnRutinas.TabIndex = 6;
             this.btnRutinas.Text = "Rutinas";
             this.btnRutinas.UseVisualStyleBackColor = true;
             this.btnRutinas.Click += new System.EventHandler(this.btnRutinas_Click);
             // 
+            // btnCategoria
+            // 
+            this.btnCategoria.Location = new System.Drawing.Point(558, 314);
+            this.btnCategoria.Name = "btnCategoria";
+            this.btnCategoria.Size = new System.Drawing.Size(169, 61);
+            this.btnCategoria.TabIndex = 7;
+            this.btnCategoria.Text = "Categorias";
+            this.btnCategoria.UseVisualStyleBackColor = true;
+            this.btnCategoria.Click += new System.EventHandler(this.btnCategoria_Click);
+            // 
+            // btnZona
+            // 
+            this.btnZona.Location = new System.Drawing.Point(558, 124);
+            this.btnZona.Name = "btnZona";
+            this.btnZona.Size = new System.Drawing.Size(169, 61);
+            this.btnZona.TabIndex = 8;
+            this.btnZona.Text = "Zona";
+            this.btnZona.UseVisualStyleBackColor = true;
+            this.btnZona.Click += new System.EventHandler(this.btnZona_Click);
+            // 
+            // btnMaquina
+            // 
+            this.btnMaquina.Location = new System.Drawing.Point(558, 215);
+            this.btnMaquina.Name = "btnMaquina";
+            this.btnMaquina.Size = new System.Drawing.Size(169, 61);
+            this.btnMaquina.TabIndex = 9;
+            this.btnMaquina.Text = "Máquinas";
+            this.btnMaquina.UseVisualStyleBackColor = true;
+            this.btnMaquina.Click += new System.EventHandler(this.btnMaquina_Click);
+            // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(799, 554);
+            this.Controls.Add(this.btnMaquina);
+            this.Controls.Add(this.btnZona);
+            this.Controls.Add(this.btnCategoria);
             this.Controls.Add(this.btnRutinas);
             this.Controls.Add(this.btnEvaluaciones);
             this.Controls.Add(this.btnAsignaciones);
             this.Controls.Add(this.btnEntrenadores);
             this.Controls.Add(this.btnClientes);
             this.Controls.Add(this.label1);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "Form1";
             this.Text = "Form1";
             this.ResumeLayout(false);
@@ -122,6 +165,9 @@
         private System.Windows.Forms.Button btnAsignaciones;
         private System.Windows.Forms.Button btnEvaluaciones;
         private System.Windows.Forms.Button btnRutinas;
+        private System.Windows.Forms.Button btnCategoria;
+        private System.Windows.Forms.Button btnZona;
+        private System.Windows.Forms.Button btnMaquina;
     }
 }
 

@@ -48,5 +48,23 @@ namespace SistemaGimnasio
             FrmEvaluacionFisica formulario = new FrmEvaluacionFisica();
             formulario.ShowDialog();
         }
+
+        private void btnCategoria_Click(object sender, EventArgs e)
+        {
+            frmCategoria formulario = new frmCategoria();
+            formulario.ShowDialog();
+        }
+
+        private void btnZona_Click(object sender, EventArgs e)
+        {
+            frmZona formulario = new frmZona();
+            formulario.ShowDialog();
+        }
+
+        private void btnMaquina_Click(object sender, EventArgs e)
+        {
+            frmMaquina formulario = new frmMaquina();
+            formulario.ShowDialog();
+        }
     }
 }
