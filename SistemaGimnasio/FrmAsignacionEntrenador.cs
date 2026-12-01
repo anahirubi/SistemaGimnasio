@@ -31,17 +31,15 @@ namespace SistemaGimnasio
             dtpFechaFin.Checked = false;
 
             btnRegistrar.Click += btnRegistrar_Click;
-            btnActualizar.Click += btnActualizar_Click;
-            btnCancelar.Click += btnCancelar_Click;
             btnLimpiar.Click += btnLimpiar_Click;
-            dgvAsignaciones.CellClick += dgvAsignaciones_CellClick;
             btnBuscarCliente.Click += btnBuscarCliente_Click;
+
             cmbCliente.SelectedIndexChanged += cmbCliente_SelectedIndexChanged;
 
-            
             CargarEntrenadores();
             ListarAsignaciones();
         }
+
 
 
         // CARGAR ENTRENADORES
@@ -165,157 +163,10 @@ namespace SistemaGimnasio
             LimpiarCampos();
         }
 
-        // SELECCIONAR ASIGNACION
-        private void dgvAsignaciones_CellClick(
-            object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex >= 0)
-            {
-                DataGridViewRow fila =
-                    dgvAsignaciones.Rows[e.RowIndex];
 
-                cmbCliente.SelectedValue =
-                    Convert.ToInt32(fila.Cells["ClienteID"].Value);
 
-                cmbEntrenador.SelectedValue =
-                    Convert.ToInt32(fila.Cells["EntrenadorID"].Value);
-
-                dtpFechaAsignacion.Value =
-                    Convert.ToDateTime(
-                        fila.Cells["FechaAsignacion"].Value);
-
-                dtpFechaInicio.Value =
-                    Convert.ToDateTime(
-                        fila.Cells["FechaInicio"].Value);
-
-                object fechaFin =
-                    fila.Cells["FechaFin"].Value;
-
-                if (fechaFin == null || fechaFin == DBNull.Value)
-                {
-                    dtpFechaFin.Checked = false;
-                }
-                else
-                {
-                    dtpFechaFin.Value =
-                        Convert.ToDateTime(fechaFin);
-
-                    dtpFechaFin.Checked = true;
-                }
-            }
-        }
-
-        // ACTUALIZAR ASIGNACION
-        private void btnActualizar_Click(object sender, EventArgs e)
-        {
-            if (dgvAsignaciones.CurrentRow == null)
-            {
-                MessageBox.Show("Seleccione una asignación para actualizar.");
-                return;
-            }
-
-            bool estado = Convert.ToBoolean(
-                dgvAsignaciones.CurrentRow.Cells["Estado"].Value);
-
-            if (!estado)
-            {
-                MessageBox.Show("No se puede actualizar una asignación cancelada.");
-                return;
-            }
-
-            if (cmbCliente.SelectedValue == null || cmbEntrenador.SelectedValue == null)
-            {
-                MessageBox.Show("Seleccione un cliente y un entrenador.");
-                return;
-            }
-
-            if (!ValidarDatos())
-                return;
-
-            if (!TieneMembresiaVigente())
-            {
-                MessageBox.Show("El cliente no tiene una membresía vigente. No se puede realizar la asignación.");
-                return;
-            }
-
-            int asignacionID = Convert.ToInt32(
-                dgvAsignaciones.CurrentRow.Cells["AsignacionEntrenadorID"].Value);
-
-            int entrenadorID = Convert.ToInt32(cmbEntrenador.SelectedValue);
-
-            DateTime fechaInicio = dtpFechaInicio.Value.Date;
-
-            DateTime? fechaFin = dtpFechaFin.Checked
-                ? dtpFechaFin.Value.Date
-                : (DateTime?)null;
-
-            bool disponible = logAsignacion.VerificarDisponibilidad(
-                entrenadorID,
-                fechaInicio,
-                fechaFin,
-                asignacionID);
-
-            if (!disponible)
-            {
-                MessageBox.Show("El entrenador no está disponible en ese periodo.");
-                return;
-            }
-
-            AsignacionEntrenador asignacion = ObtenerAsignacion();
-            asignacion.AsignacionEntrenadorID = asignacionID;
-
-            logAsignacion.Actualizar(asignacion);
-
-            MessageBox.Show("Asignación actualizada correctamente.");
-
-            ListarAsignaciones();
-            LimpiarCampos();
-        }
         // CANCELAR ASIGNACION
-        private void btnCancelar_Click(object sender, EventArgs e)
-        {
-            if (dgvAsignaciones.SelectedRows.Count == 0)
-            {
-                MessageBox.Show("Seleccione una asignación.");
-                return;
-            }
 
-            DataGridViewRow fila = dgvAsignaciones.SelectedRows[0];
-
-            int asignacionID = Convert.ToInt32(
-                fila.Cells["AsignacionEntrenadorID"].Value);
-
-            bool estado = Convert.ToBoolean(fila.Cells["Estado"].Value);
-
-            if (!estado)
-            {
-                MessageBox.Show("Esta asignación ya se encuentra cancelada.");
-                return;
-            }
-
-            DialogResult respuesta = MessageBox.Show(
-                "¿Está seguro de cancelar esta asignación?",
-                "Confirmar operación",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (respuesta != DialogResult.Yes)
-                return;
-
-            try
-            {
-                logAsignacion.Cancelar(asignacionID);
-
-                MessageBox.Show("Asignación cancelada correctamente.");
-
-                ListarAsignaciones();
-                LimpiarCampos();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error al cancelar la asignación: " + ex.Message);
-            }
-        }
         private bool TieneMembresiaVigente()
         {
             if (cmbCliente.SelectedValue == null ||
